@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>11 CART Sri Lanka | Toys, Baby Products & More</title>
-<meta name="description" content="Shop kids toys, ride-on cars, baby products, airbeds and everyday essentials at 11 CART Sri Lanka. Islandwide delivery and easy WhatsApp ordering.">
+<meta name="description" content="Shop kids toys, ride-on cars, baby products, airbeds and everyday essentials at 11 CART Sri Lanka. Add multiple items to your cart or order directly via WhatsApp with islandwide delivery.">
 <meta name="theme-color" content="#151515">
 <meta property="og:title" content="11 CART Sri Lanka | Online Store">
 <meta property="og:description" content="Discover kids toys, ride-on toys, baby products and more. Order easily through WhatsApp.">
@@ -96,6 +96,27 @@ dialog::backdrop{background:#10121499}
 .modal-close{float:right;border:0;background:#f0f1f2;border-radius:8px;padding:8px 11px;cursor:pointer}
 .modal-inner h3{margin:10px 0;font-size:20px}
 .modal-inner p{font-size:13px;line-height:1.6;color:var(--muted);white-space:pre-wrap}
+
+.navcart{border:1px solid #ffffff40;background:#ffffff12;color:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:12px;font-weight:850;cursor:pointer;white-space:nowrap}
+.navcart span{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:4px;padding:0 5px;border-radius:99px;background:var(--accent);color:var(--accent-ink)}
+.add-cart-btn{background:#eef3e5;color:#263516;padding:10px 8px;border-radius:10px;border:1px solid #dce7c9;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.card-actions{grid-template-columns:1fr 1fr}
+.order-btn{grid-column:1/-1}
+.cart-dialog{max-width:650px;max-height:90vh;overflow:auto}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.cart-line strong{font-size:13px}
+.cart-line small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-controls button,.remove-item{border:1px solid var(--line);background:#f7f8f8;border-radius:8px;padding:6px 10px;font-weight:800;cursor:pointer}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:16px;font-weight:900}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.checkout-grid label{display:block;font-size:11px;font-weight:800;color:#4b5563}
+.checkout-grid input,.checkout-grid textarea,.checkout-grid select{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #dfe2e5;border-radius:9px;font:inherit;font-size:13px}
+.checkout-grid .wide{grid-column:1/-1}
+.checkout-submit{width:100%;margin-top:14px;background:var(--green);color:white;border:0;border-radius:10px;padding:13px;font:inherit;font-weight:900;cursor:pointer}
+.cart-empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+@media(max-width:650px){.nav{flex-wrap:wrap}.navcart{margin-left:auto;padding:9px 10px}.navcta{margin-left:0}.checkout-grid{grid-template-columns:1fr}.checkout-grid .wide{grid-column:auto}.card-actions{grid-template-columns:1fr 1fr}}
+
 @media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.trust{grid-template-columns:repeat(2,1fr)}.navlinks{gap:12px}}
 @media(max-width:650px){.nav{padding:12px 14px;gap:10px}.logo{width:37px;height:37px}.brandname{font-size:14px}.brandname small{font-size:9px}.navlinks{display:none}.navcta{margin-left:auto;padding:10px 11px;font-size:11px}main{padding:0 13px}.hero{margin:15px 0 15px;min-height:250px;border-radius:18px}.hero-content{padding:25px 20px}.hero h1{letter-spacing:-1px}.hero p{font-size:13px}.hero:after{right:-5%;font-size:220px}.trust{gap:8px;margin-bottom:24px}.trust-item{padding:10px;gap:8px}.trust-icon{width:31px;height:31px;font-size:15px}.trust-item strong{font-size:11px}.trust-item span{font-size:10px}.section-head h2{font-size:20px}.controls{grid-template-columns:1fr 1fr}.controls #search{grid-column:1/-1}.field{padding:12px 10px;font-size:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:13px}.card-body{padding:10px}.name{font-size:12px;min-height:34px}.price{font-size:16px}.desc{font-size:10px}.tag,.stock{font-size:9px;top:7px}.tag{left:7px}.stock{right:7px}.benefits{grid-template-columns:1fr;padding:19px;gap:15px}.benefits h2{font-size:20px}.float-wa{right:12px;bottom:12px;padding:12px 14px}.count{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
@@ -115,7 +136,7 @@ fbq('init','4471022639844958');fbq('track','PageView');
   <nav class="nav" aria-label="Main navigation">
     <a class="brand" href="#" aria-label="11 CART home"><span class="logo">11C</span><span class="brandname">11 CART <small>ONLINE STORE · SRI LANKA</small></span></a>
     <div class="navlinks"><a href="#products-section">Shop products</a><a href="#delivery">Delivery & payments</a><a href="#faq">Help</a></div>
-    <a class="navcta" href="https://wa.me/94768665158?text=Hello%2011%20CART%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener">💬 Chat with us</a>
+    <button class="navcart" id="open-cart" type="button">🛒 Cart <span id="cart-count">0</span></button><a class="navcta" href="https://wa.me/94768665158?text=Hello%2011%20CART%2C%20I%20need%20help%20with%20an%20order." target="_blank" rel="noopener">💬 Chat with us</a>
   </nav>
 </header>
 <main>
@@ -165,6 +186,29 @@ fbq('init','4471022639844958');fbq('track','PageView');
 </footer>
 <a class="float-wa" href="https://wa.me/94768665158?text=Hello%2011%20CART%2C%20I%20need%20help." target="_blank" rel="noopener" aria-label="Chat with 11 CART on WhatsApp">● WhatsApp</a>
 <dialog id="details"><div class="modal-inner"><button class="modal-close" id="close-modal" aria-label="Close details">✕ Close</button><div id="modal-content"></div></div></dialog>
+
+<dialog id="cart-dialog" class="cart-dialog">
+  <div class="modal-inner">
+    <button class="modal-close" id="close-cart" aria-label="Close cart">✕ Close</button>
+    <h3>🛒 Your Shopping Cart</h3>
+    <p>Review your items and continue to checkout.</p>
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+    <form id="checkout-form">
+      <h3>Checkout Details</h3>
+      <div class="checkout-grid">
+        <label>Full name *<input name="customerName" autocomplete="name" required placeholder="Your name"></label>
+        <label>Contact number *<input name="phone" type="tel" autocomplete="tel" required placeholder="07XXXXXXXX"></label>
+        <label>District *<select name="district" required><option value="">Select district</option><option>Ampara</option><option>Anuradhapura</option><option>Badulla</option><option>Batticaloa</option><option>Colombo</option><option>Galle</option><option>Gampaha</option><option>Hambantota</option><option>Jaffna</option><option>Kalutara</option><option>Kandy</option><option>Kegalle</option><option>Kilinochchi</option><option>Kurunegala</option><option>Mannar</option><option>Matale</option><option>Matara</option><option>Monaragala</option><option>Mullaitivu</option><option>Nuwara Eliya</option><option>Polonnaruwa</option><option>Puttalam</option><option>Ratnapura</option><option>Trincomalee</option><option>Vavuniya</option></select></label>
+        <label class="wide">Delivery address *<textarea name="address" rows="2" autocomplete="street-address" required placeholder="House number, street, town"></textarea></label>
+        <label class="wide">Additional note (optional)<input name="note" placeholder="Any delivery instructions"></label>
+      </div>
+      <button class="checkout-submit" type="submit">Send Order via WhatsApp</button>
+      <p style="font-size:11px;color:#697078">Your order will be sent to 11 CART on WhatsApp for confirmation. Stock, delivery charges and final payment details will be confirmed by our team.</p>
+    </form>
+  </div>
+</dialog>
+
 <script>
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1J7pd72gHhLKuFoYMjzWoSPUjuSDUYdVqUaTDaml8eyA/gviz/tq?tqx=out:csv&gid=0";
 const WHATSAPP = "94768665158";
@@ -288,7 +332,8 @@ function render(){
         ${p.description ? `<div class="desc">${escapeHtml(p.description)}</div>` : ""}
         <div class="prices">${p.price ? `<span class="price">LKR ${fmt(p.price)}</span>` : '<span class="price">Ask for price</span>'}${old}</div>
         <div class="card-actions">
-          <a class="order-btn" href="${orderUrl(p)}" target="_blank" rel="noopener">💬 Order on WhatsApp</a>
+          <a class="order-btn" href="${orderUrl(p)}" target="_blank" rel="noopener">💬 Direct WhatsApp Order</a>
+          <button class="add-cart-btn" data-add="${i}" type="button">＋ Add to Cart</button>
           <button class="details-btn" data-details="${i}" type="button">View details</button>
         </div>
       </div>
@@ -296,6 +341,7 @@ function render(){
   }).join("");
   
   $("products").querySelectorAll("[data-details]").forEach(btn => btn.addEventListener("click", () => showDetails(list[Number(btn.dataset.details)])));
+  $("products").querySelectorAll("[data-add]").forEach(btn => btn.addEventListener("click", () => addToCart(list[Number(btn.dataset.add)])));
 }
 
 function escapeHtml(s){ return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m])); }
@@ -309,6 +355,86 @@ function showDetails(p){
     ${p.link ? `<p><a href="${p.link}" target="_blank" rel="noopener">More product information ↗</a></p>` : ""}`;
   $("details").showModal();
 }
+
+
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("11cart-shopping-cart") || "[]"); if(!Array.isArray(cart)) cart=[]; } catch(e) { cart=[]; }
+
+function saveCart(){
+  try { localStorage.setItem("11cart-shopping-cart", JSON.stringify(cart)); } catch(e) {}
+  updateCartCount();
+}
+function updateCartCount(){
+  $("cart-count").textContent = cart.reduce((sum,item)=>sum + item.qty,0);
+}
+function addToCart(p){
+  const key = p.name;
+  const existing = cart.find(item=>item.name===key);
+  if(existing) existing.qty += 1;
+  else cart.push({name:p.name,category:p.category,price:p.price||0,qty:1});
+  saveCart();
+  $("open-cart").animate?.([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:220});
+}
+function changeQty(index,delta){
+  if(!cart[index]) return;
+  cart[index].qty += delta;
+  if(cart[index].qty <= 0) cart.splice(index,1);
+  saveCart(); renderCart();
+}
+function removeCartItem(index){ cart.splice(index,1); saveCart(); renderCart(); }
+function cartTotal(){ return cart.reduce((sum,item)=>sum + (Number(item.price)||0)*item.qty,0); }
+function renderCart(){
+  const host=$("cart-items"), summary=$("cart-summary");
+  if(!cart.length){
+    host.innerHTML='<div class="cart-empty">Your cart is empty. Browse products and add your favourites.</div>';
+    summary.innerHTML="";
+    return;
+  }
+  host.innerHTML=cart.map((item,i)=>`
+    <div class="cart-line">
+      <div><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.category||"11 CART")} · ${item.price ? "LKR "+fmt(item.price) : "Price to be confirmed"}</small>
+      <div class="qty-controls" style="margin-top:8px"><button type="button" data-minus="${i}" aria-label="Decrease quantity">−</button><span>${item.qty}</span><button type="button" data-plus="${i}" aria-label="Increase quantity">＋</button><button type="button" class="remove-item" data-remove="${i}">Remove</button></div></div>
+      <strong>${item.price ? "LKR "+fmt(item.price*item.qty) : "Confirm price"}</strong>
+    </div>`).join("");
+  summary.innerHTML=`<div class="cart-total"><span>Subtotal</span><span>${cartTotal() ? "LKR "+fmt(cartTotal()) : "Price confirmation required"}</span></div>`;
+  host.querySelectorAll("[data-minus]").forEach(b=>b.addEventListener("click",()=>changeQty(Number(b.dataset.minus),-1)));
+  host.querySelectorAll("[data-plus]").forEach(b=>b.addEventListener("click",()=>changeQty(Number(b.dataset.plus),1)));
+  host.querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>removeCartItem(Number(b.dataset.remove))));
+}
+$("open-cart").addEventListener("click",()=>{renderCart();$("cart-dialog").showModal();});
+$("close-cart").addEventListener("click",()=>$("cart-dialog").close());
+$("cart-dialog").addEventListener("click",e=>{if(e.target===$("cart-dialog")) $("cart-dialog").close();});
+$("checkout-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!cart.length){alert("Your cart is empty.");return;}
+  const form=new FormData(e.currentTarget);
+  const customerName=String(form.get("customerName")||"").trim();
+  const phone=String(form.get("phone")||"").trim();
+  const district=String(form.get("district")||"").trim();
+  const address=String(form.get("address")||"").trim();
+  const note=String(form.get("note")||"").trim();
+  if(!customerName||!phone||!district||!address){alert("Please complete all required checkout details.");return;}
+  const lines=cart.map((item,i)=>`${i+1}. ${item.name} | Qty: ${item.qty} | ${item.price ? "LKR "+fmt(item.price*item.qty) : "Please confirm price"}`);
+  const message=[
+    "Hello 11 CART! I would like to place a shopping cart order.",
+    "",
+    "ORDER ITEMS:",
+    ...lines,
+    "",
+    `Subtotal: ${cartTotal() ? "LKR "+fmt(cartTotal()) : "Please confirm prices"}`,
+    "",
+    "CUSTOMER DETAILS:",
+    `Name: ${customerName}`,
+    `Contact: ${phone}`,
+    `District: ${district}`,
+    `Address: ${address}`,
+    note ? `Note: ${note}` : "",
+    "",
+    "Please confirm stock, delivery charge and payment options. Thank you!"
+  ].filter(Boolean).join("\n");
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+});
+updateCartCount();
 
 function buildCategories(){
   const cats = [...new Set(products.map(p => p.category).filter(Boolean))].sort((a,b) => a.localeCompare(b));
