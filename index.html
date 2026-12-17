@@ -257,10 +257,17 @@ function fmt(v){
 }
 
 function safeUrl(url){
-  let u = clean(url);
-  if(!u) return "";
-  u = u.replace(/([^:]\/)\/+|(?<!:)\/+/g, "$1");
-  return /^https?:\/\//i.test(u) ? u : "";
+  const raw = clean(url).replace(/^['"]|['"]$/g, "");
+  if(!raw) return "";
+  try {
+    const parsed = new URL(raw);
+    if(parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    // Collapse duplicate slashes in the URL path only; preserve https:// and query strings.
+    parsed.pathname = parsed.pathname.replace(/\/{2,}/g, "/");
+    return parsed.href;
+  } catch (error) {
+    return "";
+  }
 }
 
 function normalise(rows){
@@ -322,7 +329,7 @@ function render(){
     const badge = old ? '<span class="tag">SPECIAL PRICE</span>' : "";
     const stock = isAvailable(p);
     const stockBadge = stock === "Out of stock" ? '<span class="stock">Out of stock</span>' : '<span class="stock">In stock*</span>';
-    const img = p.image ? `<img loading="lazy" src="${p.image.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">` : "";
+    const img = p.image ? `<img loading="lazy" src="${p.image.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.style.display='none';this.nextElementSibling.style.display='block'">` : "";
     
     return `<article class="card">
       <div class="photo">${badge}${stockBadge}${img}<div class="photo-fallback" style="${p.image ? 'display:none' : ''}">🛍️<br>Photo unavailable</div></div>
